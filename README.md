@@ -12,6 +12,10 @@ NestJS + Prisma 7 + PostgreSQL (Neon) API for a library's book catalog.
 
 See [api/README.md](api/README.md) for the Week 2 endpoint reference and Postman collection.
 
+## Week 3 client
+
+Start the API in one terminal with `cd api && npm run start:dev`. In another terminal, run `cd client && npm install && npm run dev`. The React catalogue uses `client/.env` to point at the API and includes search, genre filtering, pagination, sorting, and book details. See [client/README.md](client/README.md) for frontend setup.
+
 ## Schema Decisions
 
 **Why Book references Genre instead of embedding it:** Genre is its own table, and each Book stores a `genreId` foreign key with a `@relation` to it. The genre's name lives in one place, so renaming it updates every book at once instead of editing copies. Many books can share one genre without duplicating data. The database enforces integrity (`onDelete: Restrict` prevents deleting a genre that still has books). Queries like "all books in a genre" or "count books per genre" are simple joins. Embedding the genre in each book would duplicate data and risk inconsistencies like "Self-Help" vs "Self help".
