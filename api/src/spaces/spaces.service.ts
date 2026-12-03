@@ -32,7 +32,7 @@ export class SpacesService {
           });
           if (!space) throw new NotFoundException('Selected space was not found');
 
-          const conflict = await transaction.spaceBooking.findFirst({
+          const conflict = await transaction.booking.findFirst({
             where: {
               spaceId: dto.spaceId,
               startAt: { lt: endAt },
@@ -44,7 +44,7 @@ export class SpacesService {
             throw new ConflictException('That space is already booked for this time');
           }
 
-          return transaction.spaceBooking.create({
+          return transaction.booking.create({
             data: { userId, spaceId: dto.spaceId, startAt, endAt },
             include: { space: true },
           });
