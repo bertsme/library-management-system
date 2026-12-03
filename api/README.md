@@ -56,10 +56,14 @@ The API listens on port 3000 by default and enables CORS. Global validation reje
 | DELETE | `/books/:id` | LIBRARIAN | Delete book |
 | POST | `/auth/register` | Public | Create a PATRON account, hash password, return JWT |
 | POST | `/auth/login` | Public | Verify password and return JWT |
+| GET | `/spaces` | Public | List spaces available for booking |
+| POST | `/spaces/bookings` | JWT | Reserve a space; rejects overlapping reservations |
 
 Book create requires `title`, `author`, `isbn`, nonnegative integer `totalCopies`, and UUID `genreId`. Search is case-insensitive and matches either title or author. Paginated listing returns `{ data, pagination: { page, limit, total, totalPages } }`.
 
 Send JWTs as `Authorization: Bearer <accessToken>`. Registration always assigns `PATRON`; it does not accept a role from the request. To authorize a librarian, an administrator must provision the `LIBRARIAN` role out of band in the trusted database. Tokens expire after one hour.
+
+Space booking requests use `{ "spaceId": "<uuid>", "startAt": "<ISO date-time>", "endAt": "<ISO date-time>" }`. The current migration adds four bookable spaces and booking tables. The API rejects invalid intervals and overlapping reservations.
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 

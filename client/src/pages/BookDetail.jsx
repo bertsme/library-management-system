@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, BookOpen, CalendarDays, Hash, Library } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { apiRequest } from '../api.js';
-import SiteHeader from '../components/SiteHeader.jsx';
+import Navbar from '../components/Navbar.jsx';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const coverStyles = ['cover-olive', 'cover-coral', 'cover-blue', 'cover-plum', 'cover-gold'];
 
@@ -12,6 +13,8 @@ export default function BookDetail() {
   const [genreName, setGenreName] = useState('');
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
+  const { books: readingList, addBook, removeBook } = useReadingList();
+  const isSaved = readingList.some((item) => item.id === book?.id);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -37,7 +40,7 @@ export default function BookDetail() {
 
   return (
     <div className="app-shell detail-shell">
-      <SiteHeader />
+      <Navbar />
       <main className="detail-main">
         <Link className="back-link" to="/"><ArrowLeft size={16} /> Back to the catalogue</Link>
         {status === 'loading' && <div className="detail-loading" aria-live="polite"><div className="skeleton-cover" /><div><div className="skeleton-line short" /><div className="skeleton-line" /><div className="skeleton-line" /></div></div>}
@@ -63,7 +66,10 @@ export default function BookDetail() {
                 <div><CalendarDays size={16} /><span><small>Published</small>{book.publishedAt ? new Date(book.publishedAt).getFullYear() : 'Not listed'}</span></div>
               </div>
               <p className={`detail-stock ${Number(book.totalCopies) > 0 ? 'available' : 'unavailable'}`}><span />{Number(book.totalCopies) > 0 ? `${book.totalCopies} ${book.totalCopies === 1 ? 'copy' : 'copies'} listed in the catalogue` : 'No copy count recorded'}</p>
-              <Link className="button button-dark" to="/">Keep browsing <ArrowLeft size={16} /></Link>
+              <div className="detail-actions">
+                <button className="button button-dark" type="button" onClick={() => isSaved ? removeBook(book.id) : addBook(book)}>{isSaved ? 'Remove from reading list' : 'Add to reading list'}</button>
+                <Link className="button button-light" to="/">Keep browsing <ArrowLeft size={16} /></Link>
+              </div>
             </div>
           </article>
         )}

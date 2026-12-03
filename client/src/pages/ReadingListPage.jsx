@@ -1,0 +1,9 @@
+import { ArrowRight, Bookmark, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import Navbar from '../components/Navbar.jsx';
+import { useReadingList } from '../context/ReadingListContext.jsx';
+
+export default function ReadingListPage() {
+  const { books, removeBook, clearList } = useReadingList();
+  return <div className="app-shell"><Navbar /><main className="reading-main"><p className="eyebrow"><span className="eyebrow-line" /> YOUR SAVED SHELF</p><h1>Reading <em>list.</em></h1><p className="reading-intro">Keep the books you want to come back to all in one place.</p>{books.length === 0 ? <section className="state-panel empty-panel"><span className="state-icon"><Bookmark size={22} /></span><h3>Your list is waiting for a first book</h3><p>Visit the catalogue and save a title that catches your eye.</p><Link className="button button-dark" to="/">Browse the catalogue <ArrowRight size={16} /></Link></section> : <><div className="reading-list-heading"><span>{books.length} {books.length === 1 ? 'book' : 'books'} saved</span><button type="button" className="text-button" onClick={clearList}>Clear list <Trash2 size={14} /></button></div><div className="reading-list-grid">{books.map((book) => <article className="reading-item" key={book.id}><div className="reading-item-copy"><p className="book-genre">{book.isbn}</p><h2>{book.title}</h2><p>by {book.author}</p></div><div className="reading-item-actions"><Link className="details-link" to={`/books/${book.id}`}>Details <ArrowRight size={14} /></Link><button type="button" className="icon-button" aria-label={`Remove ${book.title}`} onClick={() => removeBook(book.id)}><Trash2 size={16} /></button></div></article>)}</div><Link className="button button-dark reading-booking-link" to="/space-booking">Book a reading space <ArrowRight size={16} /></Link></>}</main></div>;
+}

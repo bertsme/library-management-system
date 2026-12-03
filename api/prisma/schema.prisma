@@ -20,6 +20,7 @@ model User {
   password  String
   role      Role     @default(PATRON)
   reviews   Review[]
+  bookings  SpaceBooking[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -58,4 +59,26 @@ model Review {
   createdAt DateTime @default(now())
 
   @@unique([bookId, userId])
+}
+
+model Space {
+  id          String          @id @default(uuid())
+  name        String          @unique
+  description String?
+  bookings    SpaceBooking[]
+  createdAt   DateTime        @default(now())
+}
+
+model SpaceBooking {
+  id        String   @id @default(uuid())
+  userId    String
+  spaceId   String
+  startAt   DateTime
+  endAt     DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space     Space    @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+
+  @@index([spaceId, startAt, endAt])
+  @@index([userId, startAt])
 }

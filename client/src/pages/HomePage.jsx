@@ -4,7 +4,7 @@ import { apiRequest } from '../api.js';
 import BookGrid from '../components/BookGrid.jsx';
 import GenreFilter from '../components/GenreFilter.jsx';
 import SearchBar from '../components/SearchBar.jsx';
-import SiteHeader from '../components/SiteHeader.jsx';
+import Navbar from '../components/Navbar.jsx';
 
 export default function HomePage() {
   const [genres, setGenres] = useState([]);
@@ -36,7 +36,7 @@ export default function HomePage() {
 
   return (
     <div className="app-shell">
-      <SiteHeader />
+      <Navbar />
       <main>
         <section className="hero" id="about">
           <div className="hero-copy">

@@ -9,6 +9,6 @@ React frontend for the library catalogue assignment.
 3. Confirm `client/.env` has `VITE_API_URL=http://localhost:3000` (or the URL of your API).
 4. Run `npm run dev` and open the local URL printed by Vite.
 
-The client uses the public `GET /books` and `GET /genres` endpoints, plus `GET /books/:id` for the detail route. Book search and genre filtering are sent to the API; pagination follows the API response. The sort control sorts the visible page by title or author.
+The client uses the public `GET /books`, `GET /genres`, and `GET /spaces` endpoints, plus `GET /books/:id` for the detail route. Book search and genre filtering are sent to the API; pagination follows the API response. The sort control sorts the visible page by title or author. Sign-in and registration use `/auth/login` and `/auth/register`; authenticated space bookings are submitted to `POST /spaces/bookings`.
 
 Run `npm run build` to produce the production bundle in `dist/`.
